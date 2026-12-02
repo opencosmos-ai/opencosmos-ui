@@ -1,5 +1,11 @@
 # @opencosmos/ui
 
+## 1.13.0 - 2026-12-02
+
+### Minor Changes
+
+- 74c764d: Add `DonutChart` inline progress-ring component with semantic color variants, size presets, and optional `showValue` display.
+
 ## 1.12.1 - 2026-12-02
 
 ### Patch Changes
