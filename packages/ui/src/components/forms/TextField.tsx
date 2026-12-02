@@ -67,8 +67,9 @@ export const TextField = (
     ref?: React.Ref<HTMLInputElement>;
   }
 ) => {
-  // Generate unique ID if not provided
-  const inputId = id || `textfield-${Math.random().toString(36).substr(2, 9)}`;
+  // Stable across renders, and the same on the server and in the browser
+  const generatedId = React.useId();
+  const inputId = id || generatedId;
   const helperTextId = helperText ? `${inputId}-helper` : undefined;
 
   // Size classes
