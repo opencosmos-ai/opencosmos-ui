@@ -8,6 +8,11 @@ const Slider = (
   {
     ref,
     className,
+    // These belong to the thumb. It has role="slider" and takes the focus, and on the element around it they go unread.
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledby,
+    "aria-describedby": ariaDescribedby,
+    "aria-valuetext": ariaValuetext,
     ...props
   }: React.ComponentPropsWithoutRef<typeof SliderPrimitive.Root> & {
     ref?: React.Ref<React.ElementRef<typeof SliderPrimitive.Root>>;
@@ -23,7 +28,13 @@ const Slider = (
   <SliderPrimitive.Track className="relative h-1.5 w-full grow overflow-hidden rounded-full bg-primary/20">
     <SliderPrimitive.Range className="absolute h-full bg-primary" />
   </SliderPrimitive.Track>
-  <SliderPrimitive.Thumb className="block h-4 w-4 rounded-full border border-primary/50 bg-background shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50" />
+  <SliderPrimitive.Thumb
+    aria-label={ariaLabel}
+    aria-labelledby={ariaLabelledby}
+    aria-describedby={ariaDescribedby}
+    aria-valuetext={ariaValuetext}
+    className="block h-4 w-4 rounded-full border border-primary/50 bg-background shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
+  />
 </SliderPrimitive.Root>)
 
 export { Slider }

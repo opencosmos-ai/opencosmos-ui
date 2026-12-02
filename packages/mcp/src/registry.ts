@@ -351,8 +351,10 @@ export const COMPONENT_REGISTRY: Record<string, ComponentMetadata> = {
       max: { type: 'number', default: '100', description: 'Maximum value' },
       step: { type: 'number', default: '1', description: 'Step increment' },
       disabled: { type: 'boolean', default: 'false', description: 'Disable interaction' },
+      'aria-label': { type: 'string', description: 'Name of the slider, read out on its thumb. Use this or aria-labelledby' },
+      'aria-valuetext': { type: 'string', description: 'The value in words, when the number alone means little' },
     },
-    example: `<Slider value={[volume]} onValueChange={(v) => setVolume(v[0])} max={100} step={1} />`,
+    example: `<Slider aria-label="Volume" value={[volume]} onValueChange={(v) => setVolume(v[0])} max={100} step={1} />`,
   },
   switch: {
     name: 'Switch',

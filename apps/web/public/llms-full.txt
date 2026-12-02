@@ -377,7 +377,7 @@ Built on: @radix-ui/react-slider
 
 Example:
 ```tsx
-<Slider value={[volume]} onValueChange={(v) => setVolume(v[0])} max={100} step={1} />
+<Slider aria-label="Volume" value={[volume]} onValueChange={(v) => setVolume(v[0])} max={100} step={1} />
 ```
 
 ### RadioGroup
