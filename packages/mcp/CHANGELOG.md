@@ -1,5 +1,11 @@
 # @opencosmos/mcp
 
+## 0.8.12 - 2026-12-02
+
+### Patch Changes
+
+- 9cdd947: The component registry's `Slider` example now names its slider, and lists `aria-label` and `aria-valuetext`.
+
 ## 0.8.11 - 2026-10-28
 
 ### Patch Changes

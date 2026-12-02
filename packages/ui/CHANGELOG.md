@@ -1,5 +1,11 @@
 # @opencosmos/ui
 
+## 1.13.2 - 2026-12-02
+
+### Patch Changes
+
+- 9cdd947: `Slider`: `aria-label`, `aria-labelledby`, `aria-describedby`, and `aria-valuetext` now go to the thumb, the element with `role="slider"` that takes the focus. They had gone to the element around it, where screen readers don't read them, so every slider was unnamed.
+
 ## 1.13.1 - 2026-12-02
 
 ### Patch Changes
