@@ -2662,7 +2662,7 @@ toast("Event created", {
     examples: [
       {
         label: 'Default',
-        props: { defaultValue: [50], max: 100, step: 1, className: 'w-[60%]' },
+        props: { 'aria-label': 'Volume', defaultValue: [50], max: 100, step: 1, className: 'w-[60%]' },
         children: null,
       },
     ],
@@ -2671,8 +2671,8 @@ toast("Event created", {
         title: 'Basic Usage',
         code: `import { Slider } from "@opencosmos/ui"
 
-<Slider defaultValue={[50]} max={100} step={1} />`,
-        description: 'Range slider with default value',
+<Slider aria-label="Volume" defaultValue={[50]} max={100} step={1} />`,
+        description: 'Range slider with default value. Its thumb takes the name',
       },
     ],
     sourceUrl: 'https://github.com/opencosmos-ai/opencosmos-ui/blob/main/packages/ui/src/components/Slider.tsx',

@@ -5,6 +5,11 @@
 
 ## 2026-12-02
 
+**Slider: its thumb has a name** (`@opencosmos/ui` and `@opencosmos/mcp` patch)
+
+- `Slider` passed `aria-label` to the element around the thumb. The thumb has `role="slider"` and takes the focus, so screen readers announced a value with no name, and a consuming app couldn't add one through props.
+- `aria-label`, `aria-labelledby`, `aria-describedby`, and `aria-valuetext` now go to the thumb. The documented examples name their sliders.
+
 **Header: the phone menu can be closed again. TextField: ids that hold still** (`@opencosmos/ui` patch)
 
 - Below 1024px, `Header`'s menu covers the window at `z-100`, above the header that holds its only close button, so the only way out was to follow a link. The header now rises above the menu while it's open. The `z-index` is inline, because consumers set their own through `className`, as with `sticky top-0 z-40`.
