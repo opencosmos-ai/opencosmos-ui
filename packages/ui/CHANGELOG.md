@@ -1,5 +1,11 @@
 # @opencosmos/ui
 
+## 1.13.1 - 2026-12-02
+
+### Patch Changes
+
+- 8674bda: Export `DonutChart` from the root `@opencosmos/ui` barrel (`src/index.ts`).
+
 ## 1.13.0 - 2026-12-02
 
 ### Minor Changes
