@@ -9,6 +9,7 @@ export * from './Code';
 export * from './CollapsibleCodeBlock';
 export * from './DataTable';
 export * from './DescriptionList';
+export * from './DonutChart';
 export * from './GitHubIcon';
 export * from './Heading';
 export * from './Table';
