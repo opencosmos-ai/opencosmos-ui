@@ -81,6 +81,7 @@ export * from './components/data-display/Code';
 export * from './components/data-display/CollapsibleCodeBlock';
 export * from './components/data-display/DataTable';
 export * from './components/data-display/DescriptionList';
+export * from './components/data-display/DonutChart';
 export * from './components/data-display/GitHubIcon';
 export * from './components/data-display/OpenCosmosIcon';
 export * from './components/data-display/Heading';
