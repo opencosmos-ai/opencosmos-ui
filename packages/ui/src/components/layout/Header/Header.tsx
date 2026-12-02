@@ -159,7 +159,15 @@ export const Header = (
             <header
                 ref={ref}
                 className={`${baseStyles} ${positionStyles} ${transitionStyles} ${backgroundStyles} ${className}`}
-                style={{ transitionDuration }}
+                // The full-screen menu below covers the window at z-100, and this header holds its only close button.
+                // Inline, so it also wins over a z-index or background set through className. The z-index changes at
+                // once rather than easing from one layer to the next, so the close button can be pressed right away.
+                style={isMenuOpen ? {
+                    transitionDuration,
+                    transitionProperty: 'background-color, box-shadow, backdrop-filter',
+                    zIndex: 101,
+                    backgroundColor: 'transparent',
+                } : { transitionDuration }}
             >
                 <div className={`${maxWidth} mx-auto px-4 sm:px-6 lg:px-8`}>
                     <div className="flex items-center justify-between h-16 lg:h-20 relative">

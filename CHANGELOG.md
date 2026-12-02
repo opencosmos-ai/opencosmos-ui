@@ -3,6 +3,14 @@
 *Component behaviour and its releases. **One change, one changelog — the one that owns the decision**; the system across all seven is written down once, in the [opencosmos root `CHANGELOG.md`](https://github.com/opencosmos-ai/opencosmos/blob/main/CHANGELOG.md#how-this-changelog-relates-to-the-others). A bug found in a consuming app but fixed here is logged **here** in full, and there in a sentence.*
 
 
+## 2026-12-02
+
+**Header: the phone menu can be closed again. TextField: ids that hold still** (`@opencosmos/ui` patch)
+
+- Below 1024px, `Header`'s menu covers the window at `z-100`, above the header that holds its only close button, so the only way out was to follow a link. The header now rises above the menu while it's open. The `z-index` is inline, because consumers set their own through `className`, as with `sticky top-0 z-40`.
+- `TextField` made a random id on every render when it was given none, so server-rendered pages logged a hydration error, and the id behind the label and the helper text changed under assistive technology. It now uses `useId`. `SearchBar` is built on it and gets the same fix.
+- Both were found in a consuming app. Regression tests cover both.
+
 ## 2026-11-18
 
 **Studio: Next.js 16.4.6, for two `use cache` advisories** (`apps/web` only, no release)
