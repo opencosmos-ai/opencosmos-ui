@@ -1,5 +1,11 @@
 # @opencosmos/mcp
 
+## 0.8.14 - 2026-12-03
+
+### Patch Changes
+
+- e6d290d: The component registry documents `DataTable`'s new props, the table parts, and `Pager`.
+
 ## 0.8.13 - 2026-12-03
 
 ### Patch Changes
