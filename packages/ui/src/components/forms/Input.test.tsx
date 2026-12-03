@@ -24,6 +24,15 @@ describe('Input', () => {
     expect(ref.current).toBeInstanceOf(HTMLInputElement)
   })
 
+  it('leaves its outline and shadow to its classes, so the focus ring can show', () => {
+    render(<Input placeholder="focus" />)
+    const input = screen.getByPlaceholderText('focus')
+    // An inline value beats every class, the focus ring included
+    expect(input.style.outline).toBe('')
+    expect(input.style.boxShadow).toBe('')
+    expect(input).toHaveClass('focus-visible:ring-2')
+  })
+
   it('handles controlled input', async () => {
     const user = userEvent.setup()
     render(<Input placeholder="type here" />)

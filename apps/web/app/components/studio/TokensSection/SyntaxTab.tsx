@@ -204,7 +204,7 @@ export function SyntaxTab() {
                     {token.description}
                   </p>
                   <div className="font-mono text-xs text-[var(--color-text-muted)]">
-                    <span className="text-[var(--syntax-{token.type})]">{token.example}</span>
+                    <span style={{ color: `var(--syntax-${token.type})` }}>{token.example}</span>
                   </div>
                 </div>
 

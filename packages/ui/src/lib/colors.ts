@@ -40,6 +40,19 @@ export const colorTokens = {
   errorForeground: 'var(--color-error-foreground)',
   info: 'var(--color-info)',
   infoForeground: 'var(--color-info-foreground)',
+  caution: 'var(--color-caution)',
+  cautionForeground: 'var(--color-caution-foreground)',
+  serious: 'var(--color-serious)',
+  seriousForeground: 'var(--color-serious-foreground)',
+
+  // Tag colors: kinds of things, never good or bad
+  tagRose: 'var(--color-tag-rose)',
+  tagPink: 'var(--color-tag-pink)',
+  tagPeach: 'var(--color-tag-peach)',
+  tagOrchid: 'var(--color-tag-orchid)',
+  tagIris: 'var(--color-tag-iris)',
+  tagAqua: 'var(--color-tag-aqua)',
+  tagMist: 'var(--color-tag-mist)',
 
   // Borders
   border: 'var(--color-border)',
@@ -123,6 +136,8 @@ export function getForegroundColor(backgroundToken: string): string {
     '--color-warning': 'var(--color-warning-foreground)',
     '--color-error': 'var(--color-error-foreground)',
     '--color-info': 'var(--color-info-foreground)',
+    '--color-caution': 'var(--color-caution-foreground)',
+    '--color-serious': 'var(--color-serious-foreground)',
     '--color-background': 'var(--color-foreground)',
     '--color-surface': 'var(--color-text-primary)',
   };

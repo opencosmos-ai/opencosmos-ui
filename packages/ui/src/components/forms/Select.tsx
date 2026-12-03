@@ -40,20 +40,26 @@ const SelectTrigger = (
         style,
         label,
         labelClassName,
+        id,
         ...props
     }: ComponentPropsWithoutRef<typeof Trigger> & {
         ref?: React.Ref<ElementRef<typeof Trigger>>;
-        /** Optional text label rendered above the trigger. */
+        /** Optional text label rendered above the trigger. It names the menu, and a click on it goes to the menu. */
         label?: string;
         /** Override classes on the label. */
         labelClassName?: string;
     }
 ) => {
+    // Ties the label to the trigger. Stable across renders, and the same on the server and in the browser.
+    const generatedId = React.useId()
+    const triggerId = id ?? (label ? generatedId : undefined)
+
     const trigger = (
         <Trigger
             ref={ref}
+            id={triggerId}
             className={cn(
-                "flex h-9 w-full items-center justify-between whitespace-nowrap rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-xs ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1",
+                "flex h-9 w-full items-center justify-between whitespace-nowrap rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-xs ring-offset-background placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1",
                 className
             )}
             style={{
@@ -67,8 +73,6 @@ const SelectTrigger = (
                 padding: '0.5rem 0.75rem',
                 fontSize: 'var(--text-sm, 0.875rem)',
                 backgroundColor: 'transparent',
-                boxShadow: '0 1px 2px 0 rgb(0 0 0 / 0.05)',
-                outline: 'none',
                 ...style,
             }}
             {...props}
@@ -84,7 +88,7 @@ const SelectTrigger = (
 
     return (
         <div>
-            <FormLabel className={cn("text-xs font-medium text-muted-foreground", labelClassName)}>
+            <FormLabel htmlFor={triggerId} className={cn("text-xs font-medium text-muted-foreground", labelClassName)}>
                 {label}
             </FormLabel>
             {trigger}
@@ -164,6 +168,12 @@ const SelectContent = (
                 borderRadius: 'var(--radius, 0.5rem)',
                 boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)',
                 overflow: 'hidden',
+                // Radix sizes the list by letting it fill a flex column, and this box stands between the two. It has to be
+                // one as well, or the list can't grow to its options or scroll within the room on the screen.
+                display: 'flex',
+                flexDirection: 'column',
+                minHeight: 0,
+                ...(position === "popper" && { maxHeight: 'min(24rem, var(--radix-select-content-available-height, 24rem))' }),
             }}
         >
             <SelectScrollUpButton />
@@ -171,7 +181,7 @@ const SelectContent = (
                 className={cn(
                     "p-1",
                     position === "popper" &&
-                    "h-[var(--radix-select-trigger-height)] w-full min-w-[var(--radix-select-trigger-width)]"
+                    "w-full min-w-[var(--radix-select-trigger-width)]"
                 )}
                 style={{
                     padding: '0.25rem',

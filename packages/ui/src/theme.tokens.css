@@ -56,6 +56,21 @@
   --color-info: var(--color-info);
   --color-info-foreground: var(--color-info-foreground);
 
+  --color-caution: var(--color-caution);
+  --color-caution-foreground: var(--color-caution-foreground);
+
+  --color-serious: var(--color-serious);
+  --color-serious-foreground: var(--color-serious-foreground);
+
+  /* Kinds of things, never good or bad */
+  --color-tag-rose: var(--color-tag-rose);
+  --color-tag-pink: var(--color-tag-pink);
+  --color-tag-peach: var(--color-tag-peach);
+  --color-tag-orchid: var(--color-tag-orchid);
+  --color-tag-iris: var(--color-tag-iris);
+  --color-tag-aqua: var(--color-tag-aqua);
+  --color-tag-mist: var(--color-tag-mist);
+
   --color-surface: var(--color-surface);
   --color-border: var(--color-border);
   --color-input: var(--color-input);
@@ -92,7 +107,7 @@
   /* ── Typography ─────────────────────────────────────────────────── */
   --font-heading: var(--font-heading);
   --font-body: var(--font-body);
-  --font-mono: var(--font-mono);
+  --font-mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
 
   /* ── Border Radius ──────────────────────────────────────────────── */
   --radius-lg: var(--radius);

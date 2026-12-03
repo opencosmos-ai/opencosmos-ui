@@ -77,6 +77,17 @@ import { colorPalettes } from '@opencosmos/tokens'
 import { syntaxTokens } from '@opencosmos/tokens'
 ```
 
+### Tag and severity colors
+
+Seven colors that tell kinds of things apart and never mean good or bad, and the two middle steps of a four-level scale of severity: info, caution, serious, error. They're the same in every theme, with light and dark values that read at WCAG AA on a tint of themselves:
+
+```ts
+import { tagColors, severityColors } from '@opencosmos/tokens'
+
+tagColors.dark.rose      // '#fe99a1'
+severityColors.dark.serious // '#ff8a3d'
+```
+
 ### Type helpers
 
 ```ts
@@ -104,6 +115,7 @@ All themes include WCAG AA compliant color combinations.
 | `fontThemes` | Curated font combinations |
 | `colorPalettes` | Pre-built color palettes |
 | `syntaxTokens` | Syntax highlighting tokens |
+| `tagColors`, `severityColors` | Colors for kinds of things, and for steps of severity |
 | `hexToHSL`, `generateColorScale` | Color conversion utilities |
 | `tokenGraph` | Token dependency graph |
 | `ThemeName`, `ColorMode`, `ThemeConfig` | TypeScript types |

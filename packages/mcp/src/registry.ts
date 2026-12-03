@@ -313,7 +313,7 @@ export const COMPONENT_REGISTRY: Record<string, ComponentMetadata> = {
   select: {
     name: 'Select',
     category: 'forms',
-    description: 'Dropdown selection component for choosing from a list of options',
+    description: 'Dropdown selection component for choosing from a list of options. Give SelectTrigger a label, which names the menu for assistive technology',
     keywords: ['select', 'dropdown', 'options', 'picker', 'choice'],
     useCases: [
       'Option selection',
@@ -329,7 +329,7 @@ export const COMPONENT_REGISTRY: Record<string, ComponentMetadata> = {
       defaultValue: { type: 'string', description: 'Default selected value' },
     },
     subComponents: ['SelectTrigger', 'SelectValue', 'SelectContent', 'SelectItem', 'SelectGroup', 'SelectLabel', 'SelectSeparator'],
-    example: `<Select value={theme} onValueChange={setTheme}>\n  <SelectTrigger className="w-[180px]">\n    <SelectValue placeholder="Select theme" />\n  </SelectTrigger>\n  <SelectContent>\n    <SelectItem value="light">Light</SelectItem>\n    <SelectItem value="dark">Dark</SelectItem>\n  </SelectContent>\n</Select>`,
+    example: `<Select value={theme} onValueChange={setTheme}>\n  <SelectTrigger label="Theme" className="w-[180px]">\n    <SelectValue placeholder="Select theme" />\n  </SelectTrigger>\n  <SelectContent>\n    <SelectItem value="light">Light</SelectItem>\n    <SelectItem value="dark">Dark</SelectItem>\n  </SelectContent>\n</Select>`,
   },
   slider: {
     name: 'Slider',
@@ -789,8 +789,8 @@ export const COMPONENT_REGISTRY: Record<string, ComponentMetadata> = {
   badge: {
     name: 'Badge',
     category: 'data-display',
-    description: 'Status indicators and labels for categorization',
-    keywords: ['badge', 'tag', 'label', 'status', 'chip', 'pill'],
+    description: 'Status indicators, and tags that name a kind of thing',
+    keywords: ['badge', 'tag', 'label', 'status', 'chip', 'pill', 'category', 'severity', 'code'],
     useCases: [
       'Status indicators',
       'Tags',
@@ -799,12 +799,15 @@ export const COMPONENT_REGISTRY: Record<string, ComponentMetadata> = {
     ],
     dependencies: [],
     props: {
-      variant: { type: "'default' | 'secondary' | 'destructive' | 'outline' | 'success' | 'warning' | 'error' | 'info'", default: "'default'", description: 'Visual variant' },
+      variant: { type: "'default' | 'secondary' | 'destructive' | 'outline' | 'success' | 'info' | 'caution' | 'warning' | 'serious' | 'error'", default: "'default'", description: 'Visual variant. For four levels of severity, go info, caution, serious, error' },
       size: { type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Size variant' },
       dot: { type: 'boolean', default: 'false', description: 'Show animated indicator dot' },
       appearance: { type: "'solid' | 'soft'", default: "'solid'", description: 'solid fills with the variant colour; soft uses it for text, outline and a faint tint (data chips)' },
+      shape: { type: "'pill' | 'tag'", default: "'pill'", description: 'tag is square and in the code font: it names a kind of thing beside a pill that says how it is doing' },
+      color: { type: "'rose' | 'pink' | 'peach' | 'orchid' | 'iris' | 'aqua' | 'mist'", description: 'A tag color, for telling kinds apart. Never means good or bad. Takes the place of variant, and is always soft' },
+      mono: { type: 'boolean', default: 'true for a tag, false for a pill', description: 'Set in the code font' },
     },
-    example: `<Badge variant="success" dot>Active</Badge>\n<Badge variant="warning" appearance="soft" size="sm">5 days</Badge>`,
+    example: `<Badge variant="success" dot>Active</Badge>\n<Badge variant="warning" appearance="soft" size="sm">5 days</Badge>\n<Badge shape="tag" color="rose" size="sm">Credit</Badge>`,
   },
   donutchart: {
     name: 'DonutChart',

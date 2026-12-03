@@ -8,7 +8,7 @@
 import { useEffect, useState } from 'react';
 import { useThemeStore } from '../lib/store/theme';
 import { useCustomizer, type ColorPalette } from '../lib/store/customizer';
-import { studioTokens, terraTokens, voltTokens, speedboatTokens, syntaxColors, codeColors } from '@opencosmos/tokens';
+import { studioTokens, terraTokens, voltTokens, speedboatTokens, syntaxColors, codeColors, tagColors, severityColors } from '@opencosmos/tokens';
 import type { ThemeName, ColorMode } from '@opencosmos/tokens';
 
 // ── Type-safe token access ──────────────────────────────────────────────────
@@ -89,26 +89,23 @@ const themeTokens = {
   speedboat: speedboatTokens,
 } satisfies Record<ThemeName, any>;
 
-// Font family map (CSS variables defined in layout)
+// Font family map (CSS variables defined in layout). The code font is not here: an app sets --font-mono itself, and
+// setting it from itself would make it invalid.
 const fontFamilies: Record<ThemeName, Record<string, string>> = {
   studio: {
     heading: 'var(--font-studio-heading)',
     body: 'var(--font-studio-body)',
-    mono: 'var(--font-mono)',
   },
   terra: {
     sans: 'var(--font-terra-body)',
     serif: 'var(--font-terra-heading)',
-    mono: 'var(--font-mono)',
   },
   volt: {
     sans: 'var(--font-volt-heading)',
-    mono: 'var(--font-mono)',
   },
   speedboat: {
     heading: 'var(--font-montserrat)',
     body: 'var(--font-roboto)',
-    mono: 'var(--font-mono)',
   },
 };
 
@@ -158,6 +155,14 @@ function getThemeVars(theme: ThemeName, mode: ColorMode, motionIntensity: number
     '--color-error-foreground': colors?.errorForeground || '#ffffff',
     '--color-info': colors?.info || colors?.accent || '#0070f3',
     '--color-info-foreground': colors?.infoForeground || '#ffffff',
+    '--color-caution': severityColors[mode].caution,
+    '--color-caution-foreground': severityColors[mode].cautionForeground,
+    '--color-serious': severityColors[mode].serious,
+    '--color-serious-foreground': severityColors[mode].seriousForeground,
+
+    // Tag colors: kinds of things, never good or bad
+    ...Object.fromEntries(Object.entries(tagColors[mode]).map(([name, value]) => [`--color-tag-${name}`, value])),
+
     '--color-glass': colors?.glass || 'rgba(255, 255, 255, 0.7)',
     '--color-glass-border': colors?.glassBorder || 'rgba(0, 0, 0, 0.1)',
 
@@ -221,7 +226,6 @@ function getThemeVars(theme: ThemeName, mode: ColorMode, motionIntensity: number
     // Typography - Font Families
     '--font-heading': fonts?.heading || (theme === 'terra' && fonts?.serif ? fonts.serif : fonts?.sans) || 'var(--font-studio-heading)',
     '--font-body': fonts?.body || fonts?.sans || 'var(--font-studio-body)',
-    '--font-mono': fonts?.mono || 'var(--font-studio-mono)',
 
     // Motion - Easing (complete set)
     '--ease-default': motion?.ease?.default || 'cubic-bezier(0.4, 0, 0.2, 1)',
@@ -320,7 +324,6 @@ function validateThemeTokens(theme: ThemeName, mode: ColorMode): void {
     '--color-ring',
     '--font-heading',
     '--font-body',
-    '--font-mono',
   ];
 
   const missingTokens: string[] = [];
