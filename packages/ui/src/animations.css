@@ -78,7 +78,7 @@
 }
 
 @utility font-mono {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
 }
 
 @utility text-balance {

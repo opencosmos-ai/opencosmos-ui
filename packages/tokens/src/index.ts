@@ -9,6 +9,7 @@ export * from './volt';
 export * from './speedboat';
 export * from './typography';
 export * from './syntax';
+export * from './tags';
 export * from './color-palettes';
 export * from './color-utils';
 export * from './token-graph';

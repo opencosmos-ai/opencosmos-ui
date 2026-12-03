@@ -64,6 +64,17 @@ export function ColorsTab() {
     { name: '--color-warning', description: 'Warning state', category: 'Status' },
     { name: '--color-error', description: 'Error state', category: 'Status' },
     { name: '--color-info', description: 'Info state', category: 'Status' },
+    { name: '--color-caution', description: 'Second of four levels: info, caution, serious, error', category: 'Status' },
+    { name: '--color-serious', description: 'Third of four levels: info, caution, serious, error', category: 'Status' },
+
+    // Tag colors
+    { name: '--color-tag-rose', description: 'Names a kind, never good or bad', category: 'Tags' },
+    { name: '--color-tag-pink', description: 'Names a kind', category: 'Tags' },
+    { name: '--color-tag-peach', description: 'Names a kind', category: 'Tags' },
+    { name: '--color-tag-orchid', description: 'Names a kind', category: 'Tags' },
+    { name: '--color-tag-iris', description: 'Names a kind', category: 'Tags' },
+    { name: '--color-tag-aqua', description: 'Names a kind', category: 'Tags' },
+    { name: '--color-tag-mist', description: 'Names a kind', category: 'Tags' },
 
     // Background colors (The "Rest")
     { name: '--color-background', description: 'Page background', category: 'Background' },

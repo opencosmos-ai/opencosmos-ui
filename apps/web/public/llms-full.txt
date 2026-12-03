@@ -294,12 +294,14 @@ Props (Select):
   - value: string
   - onValueChange: (value: string) => void
   - defaultValue: string
+Props (SelectTrigger):
+  - label: string — text above the trigger, which names the menu for assistive technology
 Built on: @radix-ui/react-select
 
 Example:
 ```tsx
 <Select value={theme} onValueChange={setTheme}>
-  <SelectTrigger className="w-[180px]">
+  <SelectTrigger label="Theme" className="w-[180px]">
     <SelectValue placeholder="Select theme" />
   </SelectTrigger>
   <SelectContent>
@@ -1024,13 +1026,18 @@ Example:
 ### Badge
 Import: `import { Badge } from '@opencosmos/ui'`
 Props:
-  - variant: 'default' | 'secondary' | 'destructive' | 'outline' | 'success' | 'warning' | 'error' | 'info' (default: 'default')
+  - variant: 'default' | 'secondary' | 'destructive' | 'outline' | 'success' | 'info' | 'caution' | 'warning' | 'serious' | 'error' (default: 'default') — for four levels of severity, go info, caution, serious, error (some themes' warning is close to caution or serious)
   - size: 'sm' | 'md' | 'lg' (default: 'md')
+  - appearance: 'solid' | 'soft' (default: 'solid') — soft is colored text with an outline and a faint tint
+  - shape: 'pill' | 'tag' (default: 'pill') — tag is square and in the code font
+  - color: 'rose' | 'pink' | 'peach' | 'orchid' | 'iris' | 'aqua' | 'mist' — a tag color, for telling kinds of things apart; never means good or bad, takes the place of variant, always soft
+  - mono: boolean (default: true for a tag, false for a pill) — set in the code font
   - dot: boolean (default: false) — Animated indicator dot
 
 Example:
 ```tsx
 <Badge variant="success" dot>Active</Badge>
+<Badge shape="tag" color="rose" size="sm">Credit</Badge>
 ```
 
 ### Table
@@ -1552,6 +1559,8 @@ Token categories:
 - **Spacing**: Consistent spacing scale
 - **Motion**: Theme-specific durations and easing curves
 - **Syntax**: Code syntax highlighting colors (14 token types)
+- **Severity**: --color-info, --color-caution, --color-serious, --color-error, from mild to severe
+- **Tags**: --color-tag-rose, -pink, -peach, -orchid, -iris, -aqua, -mist. They name a kind of thing and never mean good or bad
 
 ---
 

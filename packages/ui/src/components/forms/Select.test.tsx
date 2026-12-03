@@ -81,6 +81,50 @@ describe('Select', () => {
     expect(trigger).toHaveClass('custom-trigger')
   })
 
+  it('leaves its outline and shadow to its classes, so the focus ring can show', () => {
+    renderSelect()
+    const trigger = screen.getByRole('combobox')
+    expect(trigger.style.outline).toBe('')
+    expect(trigger.style.boxShadow).toBe('')
+    expect(trigger).toHaveClass('focus-visible:ring-2')
+  })
+
+  it('its label names the menu, and belongs to it', () => {
+    render(
+      <>
+        <Select>
+          <SelectTrigger label="Fruit"><SelectValue placeholder="Pick" /></SelectTrigger>
+          <SelectContent><SelectItem value="a">Apple</SelectItem></SelectContent>
+        </Select>
+        <Select>
+          <SelectTrigger label="Color" id="color"><SelectValue placeholder="Pick" /></SelectTrigger>
+          <SelectContent><SelectItem value="r">Red</SelectItem></SelectContent>
+        </Select>
+      </>
+    )
+    const fruit = screen.getByRole('combobox', { name: 'Fruit' })
+    const color = screen.getByRole('combobox', { name: 'Color' })
+    expect(color).toHaveAttribute('id', 'color')
+    expect(fruit.id).not.toBe('')
+
+    expect((screen.getByText('Fruit') as HTMLLabelElement).control).toBe(fruit)
+  })
+
+  it('an unlabelled trigger gets no id of its own', () => {
+    renderSelect()
+    expect(screen.getByRole('combobox')).not.toHaveAttribute('id')
+  })
+
+  it('the list is not held to the height of the trigger', async () => {
+    const user = userEvent.setup()
+    renderSelect()
+    await user.click(screen.getByRole('combobox'))
+    const viewport = (await screen.findByRole('option', { name: 'Option A' })).closest('[data-radix-select-viewport]') as HTMLElement
+    expect(viewport.className).not.toContain('trigger-height')
+    // The list fills and scrolls inside a flex column
+    expect(viewport.parentElement).toHaveStyle({ display: 'flex', flexDirection: 'column' })
+  })
+
   it('renders with a default value', () => {
     render(
       <Select defaultValue="b">

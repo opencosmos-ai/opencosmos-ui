@@ -679,13 +679,25 @@ console.log(greeting);\`)}
 
   Badge: {
     component: Badge,
-    description: 'A small label for displaying status, counts, or categorization. Migrated to @opencosmos/ui.',
+    description: 'A small label for a status, a count, or a kind of thing. A pill says how something is doing, and a tag says what it is.',
     props: {
       variant: {
         type: 'select',
-        options: ['default', 'secondary', 'destructive', 'outline', 'success', 'warning', 'error', 'info'] as const,
+        options: ['default', 'secondary', 'destructive', 'outline', 'success', 'info', 'caution', 'warning', 'serious', 'error'] as const,
         default: 'default',
-        description: 'Visual variant of the badge',
+        description: 'Visual variant of the badge. For four levels of severity, go info, caution, serious, error.',
+      },
+      appearance: {
+        type: 'select',
+        options: ['solid', 'soft'] as const,
+        default: 'solid',
+        description: 'Solid fills with the color. Soft uses it for the text, an outline, and a faint tint.',
+      },
+      shape: {
+        type: 'select',
+        options: ['pill', 'tag'] as const,
+        default: 'pill',
+        description: 'A tag is square and in the code font. mono puts a pill in it too.',
       },
       size: {
         type: 'select',
@@ -708,6 +720,15 @@ console.log(greeting);\`)}
       { label: 'Warning', props: { variant: 'warning', size: 'md', dot: true }, children: 'At risk' },
       { label: 'Error', props: { variant: 'error', size: 'md', dot: true }, children: 'Blocked' },
       { label: 'Info', props: { variant: 'info', size: 'md', dot: true }, children: 'In progress' },
+      { label: 'Caution, soft', props: { variant: 'caution', size: 'md', appearance: 'soft' }, children: 'Level 2' },
+      { label: 'Serious, soft', props: { variant: 'serious', size: 'md', appearance: 'soft' }, children: 'Level 3' },
+      { label: 'Tag: rose', props: { shape: 'tag', color: 'rose' }, children: 'Credit' },
+      { label: 'Tag: pink', props: { shape: 'tag', color: 'pink' }, children: 'Equities' },
+      { label: 'Tag: peach', props: { shape: 'tag', color: 'peach' }, children: 'Energy' },
+      { label: 'Tag: orchid', props: { shape: 'tag', color: 'orchid' }, children: 'Metals' },
+      { label: 'Tag: iris', props: { shape: 'tag', color: 'iris' }, children: 'Policy' },
+      { label: 'Tag: aqua', props: { shape: 'tag', color: 'aqua' }, children: 'Sector' },
+      { label: 'Tag: mist', props: { shape: 'tag', color: 'mist' }, children: 'Other' },
     ],
     codeExamples: [
       {
@@ -743,10 +764,23 @@ console.log(greeting);\`)}
         description: 'Animated dot indicator for live or active states',
       },
       {
+        title: 'Severity beside Kind',
+        code: `<div className="flex items-center gap-2">
+  <Badge variant="serious" appearance="soft" size="sm" mono>Level 3</Badge>
+  <Badge shape="tag" color="rose" size="sm">Credit</Badge>
+</div>
+
+<div className="flex items-center gap-2">
+  <Badge variant="caution" appearance="soft" size="sm" mono>Level 2</Badge>
+  <Badge shape="tag" color="aqua" size="sm">Sector</Badge>
+</div>`,
+        description: 'A pill in a status color says how serious it is. A tag in a tag color says what it is. The two never look like the same information.',
+      },
+      {
         title: 'Category Tags',
         code: `<div className="flex flex-wrap gap-2">
   {['React', 'TypeScript', 'TailwindCSS'].map((tag) => (
-    <Badge key={tag} variant="secondary">
+    <Badge key={tag} shape="tag" color="mist" size="sm">
       {tag}
     </Badge>
   ))}
@@ -1148,8 +1182,8 @@ const [darkMode, setDarkMode] = useState(false);
         props: {},
         children: (
           <>
-            <SelectTrigger className="w-[180px]">
-              <SelectValue placeholder="Theme" />
+            <SelectTrigger label="Theme" className="w-[180px]">
+              <SelectValue placeholder="Pick a theme" />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="light">Light</SelectItem>
@@ -1166,8 +1200,8 @@ const [darkMode, setDarkMode] = useState(false);
         code: `import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@opencosmos/ui';
 
 <Select>
-  <SelectTrigger className="w-[180px]">
-    <SelectValue placeholder="Theme" />
+  <SelectTrigger label="Theme" className="w-[180px]">
+    <SelectValue placeholder="Pick a theme" />
   </SelectTrigger>
   <SelectContent>
     <SelectItem value="light">Light</SelectItem>
@@ -1175,7 +1209,7 @@ const [darkMode, setDarkMode] = useState(false);
     <SelectItem value="system">System</SelectItem>
   </SelectContent>
 </Select>`,
-        description: 'Basic select dropdown'
+        description: 'A menu with a label, which names it for assistive technology'
       }
     ],
     sourceUrl: 'https://github.com/opencosmos-ai/opencosmos-ui/blob/main/packages/ui/src/components/Select.tsx',

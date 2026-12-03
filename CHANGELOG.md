@@ -5,6 +5,32 @@
 
 ## 2026-12-02
 
+**Badge: tags for kinds of things, and two more steps of severity** (`@opencosmos/ui` and `@opencosmos/tokens` minor, `@opencosmos/mcp` patch, [#89](https://github.com/opencosmos-ai/opencosmos-ui/issues/89))
+
+- `Badge` had one shape, and every color it had carried a judgment. Beside each other, a column for how serious something is and a column for what it is looked like the same information.
+- `shape="tag"` is square and in the code font. `color` takes one of seven new tag colors, `--color-tag-rose` through `--color-tag-mist`, which never mean good or bad. `mono` sets the code font on a pill.
+- `caution` and `serious` are new variants, the middle of a four-level scale: info, caution, serious, error. `warning` stays out of it, because each theme has its own, and Volt's is close to `caution` and Speedboat's to `serious`.
+- The new colors are the same in every theme. A test holds each one to 4.5:1, as small text on a tint of itself, on the surfaces of all four themes in both modes.
+
+**Select and Input: three fixes for anyone using a keyboard or a screen reader, and lists that open** (`@opencosmos/ui` minor)
+
+- `Select` opened one row tall, whatever it held. Radix sizes the list by letting it fill a flex column. The box `SelectContent` draws around the list wasn't one, so the list stayed at its starting height, the trigger's. It now grows to its options, up to 24rem or the room on the screen, and scrolls past that.
+- `Input` and `SelectTrigger` set `outline` and `box-shadow` inline, which beats every class, so their focus ring never showed. They now leave both to their classes, and show the same 2px ring as `Textarea` and `Button`.
+- `SelectTrigger`'s `label` was drawn above the menu without belonging to it, so the menu had no name. It's now tied to the trigger.
+
+**Menus inside dialogs: Escape closes one layer at a time** (`@opencosmos/ui` minor)
+
+- The package didn't declare `react-dom` as a peer, though every Radix package under it needs it. npm answered by giving each Radix package its own private copy of the rest, including nine of the code that tracks what's open. A `Select` in a `Sheet` didn't know about the sheet, so Escape closed both, threw away what was typed, and left the page refusing every click.
+- With the peer declared, npm installs one copy of each, and about a hundred fewer packages. pnpm already shared them. A test checks that every peer a Radix dependency needs is declared.
+
+**Themes: the code font works** (`@opencosmos/ui` minor)
+
+- `ThemeProvider` set `--font-mono` to `var(--font-mono)` on the root element. A variable that refers to itself is invalid, so it erased the font an app had set there, and code fell back to the body font. The provider now leaves it alone, and `font-mono` has a fallback for apps that don't set one.
+
+**Studio: the Syntax page shows its colors, and the docs run locally again** (`apps/web` only)
+
+- The page built a class name around a placeholder that was never filled in, so its samples had no color. The development server also refuses to parse the CSS that came from it, so `pnpm dev` showed an error on every page.
+
 **Slider: its thumb has a name** (`@opencosmos/ui` and `@opencosmos/mcp` patch)
 
 - `Slider` passed `aria-label` to the element around the thumb. The thumb has `role="slider"` and takes the focus, so screen readers announced a value with no name, and a consuming app couldn't add one through props.

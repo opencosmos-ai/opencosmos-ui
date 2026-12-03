@@ -150,7 +150,8 @@ const { shouldAnimate, scale } = useMotionPreference()
 
 ### Badge
 ```tsx
-<Badge variant="default|secondary|destructive|outline">Label</Badge>
+<Badge variant="default|secondary|destructive|outline|success|info|caution|warning|serious|error" appearance="solid|soft">Label</Badge>
+<Badge shape="tag" color="rose|pink|peach|orchid|iris|aqua|mist">Kind</Badge>  {/* names a kind of thing, never good or bad */}
 ```
 
 ### Alert
