@@ -638,6 +638,11 @@ Example:
 </Pagination>
 ```
 
+Those parts are links, for pages with an address of their own. Pager pages through a list that's already on the page:
+```tsx
+<Pager label="Payments" page={page} pageSize={10} total={payments.length} onPageChange={setPage} />
+```
+
 ### NavigationMenu
 Import: `import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink } from '@opencosmos/ui'`
 Built on: @radix-ui/react-navigation-menu
@@ -1062,9 +1067,31 @@ Example:
 ```
 
 ### DataTable
-Import: `import { DataTable } from '@opencosmos/ui/tables'`
+Import: `import { DataTable, type DataTableColumn } from '@opencosmos/ui'`
 Dependency: @tanstack/react-table
-Enhanced table with sorting, filtering, pagination.
+A table that sorts, pages, and opens its rows.
+Props:
+  - columns: DataTableColumn<TData>[] — TanStack column definitions. A text header with an accessor sorts on a click, unless enableSorting is false. meta takes align ('left' | 'right'), hint, and className. Rows whose value is undefined sort last
+  - data: TData[]
+  - label: string — what the table holds, for screen readers
+  - pageSize: number | false (default: 10) — rows to a page, or false for all of them
+  - initialSorting: { id: string; desc: boolean }[]
+  - getRowId: (row) => string — a row's own id, so it stays open when the data is refreshed
+  - renderDetails: (row) => ReactNode — what a row opens to; without it, rows don't open
+  - getDetailsName: (row) => string — what a row is about, for screen readers
+  - empty: ReactNode (default: 'No results.')
+  - bordered: boolean (default: true) — turn off inside a card
+
+Example:
+```tsx
+const columns: DataTableColumn<Payment>[] = [
+  { accessorKey: 'customer', header: 'Customer' },
+  { accessorKey: 'amount', header: 'Amount', meta: { align: 'right', hint: 'Before tax' } },
+]
+<DataTable label="Payments" columns={columns} data={payments} renderDetails={(payment) => payment.note} />
+```
+
+Its parts work in a plain Table, for a table it doesn't fit: TableSortHead (sorted: 'asc' | 'desc' | false, onSort, hint, align), TableDetailsToggle (open, controls, name, onClick), TableDetailsRow (id, colSpan), and Pager.
 
 ### Avatar
 Import: `import { Avatar, AvatarImage, AvatarFallback } from '@opencosmos/ui'`

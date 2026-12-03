@@ -466,7 +466,7 @@ export const COMPONENT_REGISTRY: Record<string, ComponentMetadata> = {
   pagination: {
     name: 'Pagination',
     category: 'navigation',
-    description: 'Multi-page navigation control for paginated content',
+    description: 'Multi-page navigation. Pager pages through a list that is already on the page. The other parts are links, for pages with an address of their own',
     keywords: ['pagination', 'pages', 'navigation', 'paging', 'next', 'previous'],
     useCases: [
       'Table pagination',
@@ -475,7 +475,7 @@ export const COMPONENT_REGISTRY: Record<string, ComponentMetadata> = {
       'Multi-page forms',
     ],
     dependencies: [],
-    subComponents: ['PaginationContent', 'PaginationItem', 'PaginationLink', 'PaginationPrevious', 'PaginationNext', 'PaginationEllipsis'],
+    subComponents: ['Pager', 'PaginationContent', 'PaginationItem', 'PaginationLink', 'PaginationPrevious', 'PaginationNext', 'PaginationEllipsis'],
     example: `<Pagination>\n  <PaginationContent>\n    <PaginationItem><PaginationPrevious href="#" /></PaginationItem>\n    <PaginationItem><PaginationLink href="#">1</PaginationLink></PaginationItem>\n    <PaginationItem><PaginationLink href="#" isActive>2</PaginationLink></PaginationItem>\n    <PaginationItem><PaginationLink href="#">3</PaginationLink></PaginationItem>\n    <PaginationItem><PaginationNext href="#" /></PaginationItem>\n  </PaginationContent>\n</Pagination>`,
   },
   tabs: {
@@ -876,8 +876,8 @@ export const COMPONENT_REGISTRY: Record<string, ComponentMetadata> = {
   'data-table': {
     name: 'DataTable',
     category: 'data-display',
-    description: 'Enhanced table with sorting, filtering, and pagination',
-    keywords: ['table', 'data', 'grid', 'sorting', 'filtering', 'pagination', 'tanstack'],
+    description: 'A table that sorts, pages, and opens its rows. Assembled from TableSortHead, TableDetailsToggle, TableDetailsRow, and Pager, which work in a plain Table too',
+    keywords: ['table', 'data', 'grid', 'sorting', 'sortable', 'pagination', 'expandable', 'details', 'tanstack'],
     useCases: [
       'Data grids',
       'Admin tables',
@@ -886,10 +886,18 @@ export const COMPONENT_REGISTRY: Record<string, ComponentMetadata> = {
     ],
     dependencies: ['@tanstack/react-table'],
     props: {
-      columns: { type: 'ColumnDef<TData, TValue>[]', description: 'Column definitions from @tanstack/react-table', required: true },
+      columns: { type: 'DataTableColumn<TData>[]', description: 'TanStack column definitions. A text header with an accessor sorts on a click, unless enableSorting is false. meta takes align, hint, and className', required: true },
       data: { type: 'TData[]', description: 'Array of row data', required: true },
+      label: { type: 'string', description: 'What the table holds, for screen readers' },
+      pageSize: { type: 'number | false', default: '10', description: 'Rows to a page, or false for all of them' },
+      initialSorting: { type: '{ id: string; desc: boolean }[]', description: 'How it is sorted at first' },
+      getRowId: { type: '(row: TData) => string', description: 'A row\'s own id, so it stays open when the data is refreshed' },
+      renderDetails: { type: '(row: TData) => ReactNode', description: 'What a row opens to. Without it, rows do not open' },
+      getDetailsName: { type: '(row: TData) => string', description: 'What a row is about, for screen readers' },
+      empty: { type: 'ReactNode', default: "'No results.'", description: 'What to show when there are no rows' },
+      bordered: { type: 'boolean', default: 'true', description: 'Turn off inside a card' },
     },
-    example: `import { DataTable } from '@opencosmos/ui/tables'\nconst columns = [\n  { accessorKey: 'name', header: 'Name' },\n  { accessorKey: 'email', header: 'Email' },\n]\n<DataTable columns={columns} data={users} />`,
+    example: `import { DataTable, type DataTableColumn } from '@opencosmos/ui'\nconst columns: DataTableColumn<User>[] = [\n  { accessorKey: 'name', header: 'Name' },\n  { accessorKey: 'visits', header: 'Visits', meta: { align: 'right', hint: 'In the last month' } },\n]\n<DataTable label="Users" columns={columns} data={users} renderDetails={(user) => user.bio} />`,
   },
   table: {
     name: 'Table',
@@ -903,7 +911,7 @@ export const COMPONENT_REGISTRY: Record<string, ComponentMetadata> = {
       'Pricing tables',
     ],
     dependencies: [],
-    subComponents: ['TableHeader', 'TableBody', 'TableFooter', 'TableRow', 'TableHead', 'TableCell', 'TableCaption'],
+    subComponents: ['TableHeader', 'TableBody', 'TableFooter', 'TableRow', 'TableHead', 'TableSortHead', 'TableCell', 'TableDetailsToggle', 'TableDetailsRow', 'TableCaption'],
     example: `<Table>\n  <TableHeader>\n    <TableRow>\n      <TableHead>Name</TableHead>\n      <TableHead>Status</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow>\n      <TableCell>John</TableCell>\n      <TableCell>Active</TableCell>\n    </TableRow>\n  </TableBody>\n</Table>`,
   },
   heading: {

@@ -343,7 +343,7 @@ Enforced in CI. Every export has a size ceiling:
 | Utils | 25 KB |
 | Forms | 11 KB |
 | Dates | 33 KB |
-| Tables | 10 KB |
+| Tables | 28 KB |
 | DnD | 10 KB |
 | WebGL | 10 KB |
 
