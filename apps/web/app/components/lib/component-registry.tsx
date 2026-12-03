@@ -2,7 +2,7 @@ import { Code, Link, Spinner, ProgressBar, Switch } from '@opencosmos/ui';
 import { Home, Search, Settings, User, LogOut, ChevronDown, ChevronUp, MoreHorizontal, MessageSquare, BookOpen, ExternalLink } from 'lucide-react';
 import {
   // Phase 1 & 2 components
-  Label, Input, Alert, AlertDescription, AlertTitle, Avatar, AvatarImage, AvatarFallback, Button, Card, Badge, Checkbox, Combobox, Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut, DataTable, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger, Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage, Popover, PopoverAnchor, PopoverContent, PopoverTrigger, RadioGroup, RadioGroupItem, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Separator, ScrollArea, Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger, Skeleton, Table, TableBody, TableCell, TableHead, TableHeader, TableRow, Tabs, TabsContent, TabsList, TabsTrigger, Textarea, Toaster, ToastProvider, useToast,
+  Label, Input, Alert, AlertDescription, AlertTitle, Avatar, AvatarImage, AvatarFallback, Button, Card, Badge, Checkbox, Combobox, Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger, Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage, Popover, PopoverAnchor, PopoverContent, PopoverTrigger, RadioGroup, RadioGroupItem, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Separator, ScrollArea, Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger, Skeleton, Table, TableBody, TableCell, TableHead, TableHeader, TableRow, Tabs, TabsContent, TabsList, TabsTrigger, Textarea, Toaster, ToastProvider, useToast,
   // Phase 3 Batch 1
   Accordion, AccordionItem, AccordionTrigger, AccordionContent,
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
@@ -44,6 +44,7 @@ import {
   NotificationCenter,
   GlassSurface,
 } from '@opencosmos/ui';
+import { DataTableDemo } from './DataTableDemo';
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -1667,6 +1668,31 @@ const [darkMode, setDarkMode] = useState(false);
 </Table>`,
         description: 'Simple table with header and body',
       },
+      {
+        title: 'A Table That Sorts and Opens',
+        code: `import { Table, TableBody, TableCell, TableDetailsRow, TableDetailsToggle, TableHead, TableHeader, TableRow, TableSortHead } from '@opencosmos/ui';
+
+<Table aria-label="Payments">
+  <TableHeader>
+    <TableRow>
+      <TableSortHead sorted={sort === 'name' && direction} onSort={() => sortBy('name')}>Name</TableSortHead>
+      <TableSortHead sorted={sort === 'amount' && direction} onSort={() => sortBy('amount')} align="right" hint="Before tax">Amount</TableSortHead>
+      <TableHead><span className="sr-only">Details</span></TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableCell>John Doe</TableCell>
+      <TableCell className="text-right">$250.00</TableCell>
+      <TableCell>
+        <TableDetailsToggle open={open} controls="john-details" name="John Doe" onClick={() => setOpen(!open)} />
+      </TableCell>
+    </TableRow>
+    {open && <TableDetailsRow id="john-details" colSpan={3}>Paid by card on November 20.</TableDetailsRow>}
+  </TableBody>
+</Table>`,
+        description: 'The parts DataTable is made of, for a table it does not fit. You keep the sort and what is open.',
+      },
     ],
     sourceUrl: 'https://github.com/opencosmos-ai/opencosmos-ui/blob/main/packages/ui/src/components/Table.tsx',
     accessibilityNotes: [
@@ -1755,71 +1781,48 @@ function ProfileForm() {
   },
 
   DataTable: {
-    component: DataTable,
-    description: 'Powerful data table with built-in sorting, filtering, and pagination using TanStack Table. Essential for dashboards and data display.',
+    component: DataTableDemo,
+    description: 'A table that sorts, pages, and opens its rows, on TanStack Table. Its parts work in a plain Table too.',
     props: {},
-    examples: [
-      {
-        label: 'Note',
-        props: {},
-        children: (
-          <div className="text-sm text-muted-foreground p-4 border rounded">
-            DataTable requires column definitions and data. See code examples for usage.
-          </div>
-        ),
-      },
-    ],
+    examples: [{ label: 'Payments', props: {} }],
     codeExamples: [
       {
         title: 'Basic Data Table',
-        code: `import { DataTable } from "@opencosmos/ui"
-import { ColumnDef } from "@tanstack/react-table"
+        code: `import { DataTable, type DataTableColumn } from '@opencosmos/ui'
 
-type Payment = {
-  id: string
-  amount: number
-  status: "pending" | "processing" | "success" | "failed"
-  email: string
-}
+type Payment = { id: string; customer: string; amount: number }
 
-const columns: ColumnDef<Payment>[] = [
-  {
-    accessorKey: "status",
-    header: "Status",
-  },
-  {
-    accessorKey: "email",
-    header: "Email",
-  },
-  {
-    accessorKey: "amount",
-    header: "Amount",
-  },
+const columns: DataTableColumn<Payment>[] = [
+  { accessorKey: 'customer', header: 'Customer' },
+  { accessorKey: 'amount', header: 'Amount', meta: { align: 'right', hint: 'Before tax' } },
 ]
 
-const data: Payment[] = [
-  {
-    id: "1",
-    amount: 100,
-    status: "success",
-    email: "user@example.com",
-  },
-  // ... more data
-]
-
-export function PaymentsTable() {
-  return <DataTable columns={columns} data={data} />
+export function PaymentsTable({ payments }: { payments: Payment[] }) {
+  return <DataTable label="Payments" columns={columns} data={payments} />
 }`,
-        description: 'Data table with sorting and pagination',
+        description: 'A column with a text header and an accessor sorts when its header is clicked. meta takes an alignment, a hint, and a class name.',
+      },
+      {
+        title: 'Rows That Open',
+        code: `<DataTable
+  label="Payments"
+  columns={columns}
+  data={payments}
+  pageSize={20}
+  initialSorting={[{ id: 'amount', desc: true }]}
+  getRowId={(payment) => payment.id}
+  getDetailsName={(payment) => payment.id}
+  renderDetails={(payment) => <PaymentDetails payment={payment} />}
+/>`,
+        description: 'Details are as wide as the box around the table, so they fit a phone even when the table scrolls sideways.',
       },
     ],
-    sourceUrl: 'https://github.com/opencosmos-ai/opencosmos-ui/blob/main/packages/ui/src/components/DataTable.tsx',
+    sourceUrl: 'https://github.com/opencosmos-ai/opencosmos-ui/blob/main/packages/ui/src/components/data-display/DataTable.tsx',
     accessibilityNotes: [
-      'Built on TanStack Table with full accessibility support',
-      'Keyboard navigation through table cells',
-      'Sortable columns with keyboard activation',
-      'Pagination controls are keyboard accessible',
-      'Screen reader announces table structure and data',
+      'Each sortable header is a button, and aria-sort says which column the table is sorted by',
+      'A hint shows on focus as well as on hover',
+      'The button that opens a row says what the row is about, and whether it is open',
+      'The pager announces how far along you are, and its arrows keep the focus at either end',
     ],
   },
 
@@ -3087,7 +3090,16 @@ toast("Event created", {
     </PaginationItem>
   </PaginationContent>
 </Pagination>`,
-        description: 'Page navigation controls',
+        description: 'Page navigation controls, for pages with an address of their own',
+      },
+      {
+        title: 'Pager',
+        code: `import { Pager } from "@opencosmos/ui"
+
+const [page, setPage] = useState(1)
+
+<Pager label="Payments" page={page} pageSize={10} total={payments.length} onPageChange={setPage} />`,
+        description: 'For a list that is already on the page: how far along you are, the page numbers, and arrows. Nothing is drawn when everything fits on one page.',
       },
     ],
     sourceUrl: 'https://github.com/opencosmos-ai/opencosmos-ui/blob/main/packages/ui/src/components/Pagination.tsx',

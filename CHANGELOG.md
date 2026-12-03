@@ -5,6 +5,15 @@
 
 ## 2026-12-02
 
+**DataTable: headers that sort, rows that open, and a pager, with the parts published** (`@opencosmos/ui` minor, `@opencosmos/mcp` patch, [#92](https://github.com/opencosmos-ai/opencosmos-ui/issues/92))
+
+- `DataTable` was described as sorting, and its headers were plain text: each app wrote its own buttons, and nothing set `aria-sort`. A column with a text `header` and an accessor now sorts on a click. A custom header still draws itself, and `enableSorting: false` turns a column's sorting off.
+- A pager replaces Previous and Next: "11–20 of 120," page numbers with gaps, and arrows that keep the focus at either end. A phone shows only the current page between the arrows. A new sort goes back to the first page, and refreshed data leaves you on yours.
+- `renderDetails` lets a row open. Its details are as wide as the box around the table, and on a narrow screen its button stays at the edge, so both can be reached in a table that scrolls sideways.
+- Also new: `label`, `pageSize`, `initialSorting`, `getRowId`, `getDetailsName`, `empty`, `bordered`, the column options `align`, `hint`, and `className`, and the type `DataTableColumn`.
+- **The parts work in a plain `Table`,** with no table library behind them: `TableSortHead`, `TableDetailsToggle`, and `TableDetailsRow`, beside `Table`, and `Pager`, beside `Pagination`, whose own parts are links.
+- Its page in the Studio shows a live table. It had been an error page: the preview drew `DataTable` with no columns, which it can't do without.
+
 **Badge: tags for kinds of things, and two more steps of severity** (`@opencosmos/ui` and `@opencosmos/tokens` minor, `@opencosmos/mcp` patch, [#89](https://github.com/opencosmos-ai/opencosmos-ui/issues/89))
 
 - `Badge` had one shape, and every color it had carried a judgment. Beside each other, a column for how serious something is and a column for what it is looked like the same information.

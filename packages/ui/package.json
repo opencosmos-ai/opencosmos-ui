@@ -135,7 +135,7 @@
     {
       "name": "Tables",
       "path": "dist/tables.mjs",
-      "limit": "10 KB"
+      "limit": "28 KB"
     },
     {
       "name": "DnD",
