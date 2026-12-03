@@ -1,5 +1,11 @@
 # @opencosmos/mcp
 
+## 0.8.13 - 2026-12-03
+
+### Patch Changes
+
+- c256ff6: The component registry documents `Badge`'s `shape`, `color`, `mono`, and new variants, and `SelectTrigger`'s `label`.
+
 ## 0.8.12 - 2026-12-02
 
 ### Patch Changes
