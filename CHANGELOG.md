@@ -18,6 +18,11 @@
 - `Input` and `SelectTrigger` set `outline` and `box-shadow` inline, which beats every class, so their focus ring never showed. They now leave both to their classes, and show the same 2px ring as `Textarea` and `Button`.
 - `SelectTrigger`'s `label` was drawn above the menu without belonging to it, so the menu had no name. It's now tied to the trigger.
 
+**Menus inside dialogs: Escape closes one layer at a time** (`@opencosmos/ui` minor)
+
+- The package didn't declare `react-dom` as a peer, though every Radix package under it needs it. npm answered by giving each Radix package its own private copy of the rest, including nine of the code that tracks what's open. A `Select` in a `Sheet` didn't know about the sheet, so Escape closed both, threw away what was typed, and left the page refusing every click.
+- With the peer declared, npm installs one copy of each, and about a hundred fewer packages. pnpm already shared them. A test checks that every peer a Radix dependency needs is declared.
+
 **Themes: the code font works** (`@opencosmos/ui` minor)
 
 - `ThemeProvider` set `--font-mono` to `var(--font-mono)` on the root element. A variable that refers to itself is invalid, so it erased the font an app had set there, and code fell back to the body font. The provider now leaves it alone, and `font-mono` has a fallback for apps that don't set one.

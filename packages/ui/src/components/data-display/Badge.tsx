@@ -3,6 +3,8 @@ import { cva, type VariantProps } from "class-variance-authority"
 import type { TagColor } from "@opencosmos/tokens"
 import { cn } from "../../lib/utils"
 
+export type { TagColor }
+
 const badgeVariants = cva(
     "inline-flex items-center border px-2.5 py-0.5 text-xs transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
     {

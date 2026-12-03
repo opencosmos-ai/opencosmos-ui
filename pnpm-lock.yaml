@@ -287,6 +287,9 @@ importers:
       react:
         specifier: ^19.2.1
         version: 19.2.4
+      react-dom:
+        specifier: ^19.2.1
+        version: 19.2.4(react@19.2.4)
       react-dropzone:
         specifier: ^15.0.0
         version: 15.0.0(react@19.2.4)

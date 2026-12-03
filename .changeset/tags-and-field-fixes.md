@@ -8,4 +8,6 @@
 
 `Input` and `SelectTrigger`: the focus ring shows. Inline styles had hidden it.
 
+`react-dom` is now a declared peer. Without it, npm installed nine separate copies of Radix's layer code, so Escape in a `Select` inside a `Sheet` or `Dialog` closed both and left the page refusing clicks. In an app whose lockfile already has the duplicates, run `npm dedupe` after upgrading.
+
 `ThemeProvider` no longer sets `--font-mono` from itself, which made it invalid and erased the app's own. `font-mono` has a fallback for apps that don't set one.
