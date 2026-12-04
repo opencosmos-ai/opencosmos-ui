@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { useMounted } from '@/hooks/useMounted';
-import { Card, AppSidebarProvider, OpenCosmosIcon } from '@opencosmos/ui';
+import { Button, Card, AppSidebarProvider, OpenCosmosIcon, Toaster, useTheme } from '@opencosmos/ui';
+import { toast } from 'sonner';
 import type { ComponentConfig } from '../../lib/component-registry';
 import { CodeSnippet } from './CodeSnippet';
 import { JsonLdMetadata } from '../../JsonLdMetadata';
@@ -12,6 +13,18 @@ import { Copy, Check, Package, Code as CodeIcon, Settings, Accessibility, Eye, H
 interface ComponentPlaygroundProps {
   componentName: string;
   config: ComponentConfig;
+}
+
+function ToasterPreview() {
+  const { mode } = useTheme();
+  return (
+    <>
+      <Button onClick={() => toast.warning('Check your settings', { toasterId: 'studio-preview' })}>
+        Show Toast
+      </Button>
+      <Toaster id="studio-preview" theme={mode} richColors closeButton />
+    </>
+  );
 }
 
 export function EnhancedComponentPlayground({ componentName, config }: ComponentPlaygroundProps) {
@@ -46,7 +59,9 @@ export function EnhancedComponentPlayground({ componentName, config }: Component
   const designSystemComponents = ['Code', 'Link', 'Avatar', 'Spinner', 'ProgressBar', 'Switch'];
 
   // Generate installation command (component-specific)
-  const installCommand = designSystemComponents.includes(componentName)
+  const installCommand = componentName === 'Toaster'
+    ? 'pnpm add @opencosmos/ui sonner'
+    : designSystemComponents.includes(componentName)
     ? `# Install @ecosystem/design-system to use ${componentName}
 pnpm add @ecosystem/design-system`
     : `# Install @opencosmos/ui to use ${componentName}
@@ -54,6 +69,7 @@ pnpm add @opencosmos/ui`;
 
   // Generate import statement
   const generateImportStatement = () => {
+    if (componentName === 'Toaster') return "import { Toaster } from '@opencosmos/ui';\nimport { toast } from 'sonner';";
     // Get all related exports (e.g., SelectTrigger, SelectContent for Select)
     const relatedExports = componentName === 'Select'
       ? ['Select', 'SelectTrigger', 'SelectContent', 'SelectItem', 'SelectValue']
@@ -70,6 +86,7 @@ pnpm add @opencosmos/ui`;
 
   // Generate usage code
   const generateUsageCode = () => {
+    if (componentName === 'Toaster') return "<Toaster />\n\n// Call from a client component\ntoast.warning('Check your settings');";
     const propsStr = Object.entries(props)
       .filter(([key, value]) => {
         if (!config.props[key]) return false;
@@ -193,6 +210,8 @@ pnpm add @opencosmos/ui`;
               </span>
               <span className="text-sm">Loading preview...</span>
             </div>
+          ) : componentName === 'Toaster' ? (
+            <ToasterPreview />
           ) : componentName === 'GlassSurface' ? (
             (() => {
               const numericTint = Number(props.tint ?? 2) as 0|1|2|3|4|5|6|7|8|9;
