@@ -65,6 +65,7 @@ const COMPONENT_CATEGORIES = {
 function findRegistryKey(activeItemId: string | undefined): string | undefined {
   if (!activeItemId) return undefined;
   const targetId = activeItemId.toLowerCase().replace(/-/g, '');
+  if (targetId === 'sonner') return 'Toaster';
   const registryKey = Object.keys(componentRegistry).find(key =>
     key.toLowerCase().replace(/-/g, '') === targetId ||
     key.toLowerCase() === activeItemId.replace(/-/g, '').toLowerCase()

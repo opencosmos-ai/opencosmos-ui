@@ -2383,29 +2383,9 @@ import { Button } from "@opencosmos/ui"
   },
   Toaster: {
     component: Toaster,
-    description: 'Toast notification component powered by Sonner. Provides elegant, accessible toast notifications with better UX than traditional toasts.',
+    description: 'Display toast notifications with Sonner. Render one Toaster and call toast() from a client component.',
     props: {},
-    examples: [
-      {
-        label: 'Usage',
-        props: {},
-        children: (
-          <div className="space-y-4">
-            <p className="text-sm text-muted-foreground">
-              Add <code className="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-xs">&lt;Toaster /&gt;</code> to your root layout, then use the <code className="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-xs">toast()</code> function from the sonner package.
-            </p>
-            <Button
-              onClick={() => {
-                // Example - in actual use: import { toast } from 'sonner'
-                console.log('Toast would appear here')
-              }}
-            >
-              Show Toast
-            </Button>
-          </div>
-        ),
-      },
-    ],
+    examples: [{ label: 'Usage', props: {} }],
     codeExamples: [
       {
         title: 'Setup',
@@ -2425,29 +2405,23 @@ export default function RootLayout({ children }) {
         description: 'Add Toaster to root layout',
       },
       {
-        title: 'Usage',
-        code: `import { toast } from "sonner"
+        title: 'Trigger a toast',
+        code: `"use client"
 
-// Show a toast
-toast("Event has been created")
+import { Button } from "@opencosmos/ui"
+import { toast } from "sonner"
 
-// Success toast
-toast.success("Profile updated")
-
-// Error toast
-toast.error("Something went wrong")
-
-// With action
-toast("Event created", {
-  action: {
-    label: "Undo",
-    onClick: () => console.log("Undo"),
-  },
-})`,
+export function ToastButton() {
+  return (
+    <Button onClick={() => toast.warning("Check your settings")}>
+      Show Toast
+    </Button>
+  )
+}`,
         description: 'Using toast notifications',
       },
     ],
-    sourceUrl: 'https://github.com/opencosmos-ai/opencosmos-ui/blob/main/packages/ui/src/components/Sonner.tsx',
+    sourceUrl: 'https://github.com/opencosmos-ai/opencosmos-ui/blob/main/packages/ui/src/components/feedback/Sonner.tsx',
   },
 
   // Phase 3 Batch 1 Components

@@ -3,6 +3,10 @@
 *Component behaviour and its releases. **One change, one changelog — the one that owns the decision**; the system across all seven is written down once, in the [opencosmos root `CHANGELOG.md`](https://github.com/opencosmos-ai/opencosmos/blob/main/CHANGELOG.md#how-this-changelog-relates-to-the-others). A bug found in a consuming app but fixed here is logged **here** in full, and there in a sentence.*
 
 
+## 2026-12-04
+
+- Studio’s Toaster demo now displays and dismisses a live warning toast. The Sonner docs route opens the same demo, and the examples show how to pair OpenCosmos UI’s `Toaster` with the `sonner` trigger.
+
 ## 2026-12-02
 
 **DataTable: headers that sort, rows that open, and a pager, with the parts published** (`@opencosmos/ui` minor, `@opencosmos/mcp` patch, [#92](https://github.com/opencosmos-ai/opencosmos-ui/issues/92))
