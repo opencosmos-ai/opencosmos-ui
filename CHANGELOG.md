@@ -3,6 +3,18 @@
 *Component behaviour and its releases. **One change, one changelog — the one that owns the decision**; the system across all seven is written down once, in the [opencosmos root `CHANGELOG.md`](https://github.com/opencosmos-ai/opencosmos/blob/main/CHANGELOG.md#how-this-changelog-relates-to-the-others). A bug found in a consuming app but fixed here is logged **here** in full, and there in a sentence.*
 
 
+## 2026-12-18
+
+**Calendar: styled again under react-day-picker 9. DatePicker: typed dates, opt in** (`@opencosmos/ui` minor, `@opencosmos/mcp` patch)
+
+- `Calendar` named its parts with react-day-picker 8's class names: `caption`, `nav_button`, `table`, `head_row`, `cell`, `day_selected`. The package has required version 9 since it declared `^9.13.0`, and version 9 reads none of them. Its TypeScript type still accepts them, so nothing failed: the calendar drew unstyled. The weekday headers ran together in one column ("Su" alone, then "MoTuWeThFrSa"), no day looked selected, a range showed nothing, a disabled day looked like any other, and the month arrows sat beside the grid, so they moved up or down whenever a month had a different number of weeks.
+- It now uses version 9's slots. The grid is a table again, so each weekday sits over its dates. The arrows are pinned to the top of the calendar. A selected day is filled, a range has filled ends and a band between them, today is outlined and bold, and disabled and outside days are dimmed. The range band uses `secondary`, not `accent`: in Studio, `accent` is a strong blue that looks like a selection.
+- Every export and prop is unchanged. A `classNames` key still replaces that slot's default, and a `components` entry now replaces only that part, where before it replaced the chevrons too. An app that styled version 9's slots itself while this was broken keeps its own look.
+- `DatePicker` opened on today's month, whatever date it held. It now opens on the chosen date's month, with six rows in every month, so the popover keeps its size, even when it opens above its button.
+- **Typed dates.** `allowTyping` adds a text field beside the calendar button. It reads "3/15/2030", "Mar 15, 2030", "Sept 7th, 2030", "15 March 2030" and "2030-03-15". All-number dates are month first, and years are written in full. Typing and picking land on the same local-midnight date in every time zone. An impossible date like Feb 30 is refused with a message ("February 2030 has 28 days, so there is no Feb 30."), never rolled forward to March. While the text isn't a date, `onDateChange` gets `undefined`, not the previous date, and the field's validity keeps a form from submitting. The message appears when the field is left or the form is submitted, never mid-typing, and is tied to the field with `aria-describedby`.
+- Also new: `disabledDates`, `id`, `name` (a hidden input with YYYY-MM-DD), `required`, `calendarLabel`, `onValidationChange`, and ARIA label props. Without `allowTyping`, the picker is the same button it was.
+- Found in a consuming app on react-day-picker 9.14.0, which had built its own date field around both gaps. This repo now develops against 9.14.0, and the peer range is still `^9.13.0`.
+
 ## 2026-12-04
 
 - Studio’s Toaster demo now displays and dismisses a live warning toast. The Sonner docs route opens the same demo, and the examples show how to pair OpenCosmos UI’s `Toaster` with the `sonner` trigger.

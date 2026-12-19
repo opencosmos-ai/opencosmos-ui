@@ -3245,11 +3245,21 @@ const [date, setDate] = useState<Date | undefined>(new Date())
         default: false,
         description: 'Disable the date picker',
       },
+      allowTyping: {
+        type: 'boolean',
+        default: false,
+        description: 'Add a text field that reads typed dates such as 3/15/2030 or Mar 15, 2030',
+      },
     },
     examples: [
       {
         label: 'Default',
         props: { placeholder: 'Pick a date' },
+        children: null,
+      },
+      {
+        label: 'Typed',
+        props: { allowTyping: true, 'aria-label': 'Date' },
         children: null,
       },
     ],
@@ -3264,6 +3274,20 @@ const [date, setDate] = useState<Date | undefined>(new Date())
   placeholder="Pick a date"
 />`,
         description: 'Date input with calendar',
+      },
+      {
+        title: 'Typed dates',
+        code: `import { DatePicker, Label } from "@opencosmos/ui"
+
+<Label htmlFor="goal-date">Goal date</Label>
+<DatePicker
+  id="goal-date"
+  name="goal"
+  allowTyping
+  date={date}
+  onDateChange={setDate}
+/>`,
+        description: 'Type "3/15/2030", "Mar 15, 2030" or "Sept 7th, 2030", or pick from the calendar. Feb 30 is refused with a message, and the form will not submit until it is fixed.',
       },
     ],
     sourceUrl: 'https://github.com/opencosmos-ai/opencosmos-ui/blob/main/packages/ui/src/components/DatePicker.tsx',
