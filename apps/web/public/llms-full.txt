@@ -1107,7 +1107,10 @@ Example:
 
 ### Calendar
 Import: `import { Calendar } from '@opencosmos/ui/dates'`
-Dependencies: react-day-picker, date-fns
+Dependencies: react-day-picker 9, date-fns
+Props: every react-day-picker 9 prop (mode 'single' | 'multiple' | 'range', selected, onSelect, disabled, fixedWeeks, …). `showOutsideDays` defaults to true.
+`classNames` takes react-day-picker 9 slot names (month_caption, button_previous, month_grid, weekday, day, day_button, selected, range_middle, …); a key you pass replaces that slot's default. Version 8 names (caption, nav_button, table, head_cell, cell, day_selected) are ignored by react-day-picker 9.
+Inside a popover, pass `fixedWeeks` so every month has six rows and the popover keeps its size.
 
 ### Heading
 Import: `import { Heading } from '@opencosmos/ui'`
@@ -1271,7 +1274,20 @@ Dependency: embla-carousel-react
 
 ### DatePicker
 Import: `import { DatePicker } from '@opencosmos/ui/dates'`
-Calendar + Popover date picker.
+Calendar + Popover date picker. By default a button that opens the calendar.
+Props:
+  - date: Date
+  - onDateChange: (date: Date | undefined) => void
+  - placeholder: string
+  - disabled: boolean
+  - allowTyping: boolean (default false). Adds a text field beside the calendar button that reads "3/15/2030", "Mar 15, 2030", "Sept 7th, 2030", "15 March 2030" and "2030-03-15" (all-number dates are month first). An impossible date such as Feb 30 is refused with a message, never rolled forward; while the text is invalid, onDateChange gets undefined and a surrounding form won't submit.
+  - disabledDates: Matcher | Matcher[] (days the calendar won't offer, and typed dates refused)
+  - id, name (hidden input carrying YYYY-MM-DD), required, calendarLabel, onValidationChange, aria-label, aria-labelledby, aria-describedby
+Dates are local midnight whether typed or picked. `parseDateInput(text)` is exported for the same parsing elsewhere.
+```tsx
+<Label htmlFor="goal-date">Goal date</Label>
+<DatePicker id="goal-date" name="goal" allowTyping date={date} onDateChange={setDate} />
+```
 
 ### Resizable
 Import: `import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from '@opencosmos/ui'`
