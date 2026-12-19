@@ -1,5 +1,11 @@
 # @opencosmos/mcp
 
+## 0.8.15 - 2026-12-19
+
+### Patch Changes
+
+- ca873c1: Calendar is styled through react-day-picker 9's class-name slots, so its weekdays line up with their dates, selected, range, today and disabled days show, and the month arrows stay put as months change length. DatePicker opens on the chosen date's month, and takes typed dates with the opt-in `allowTyping`. `parseDateInput` is exported.
+
 ## 0.8.14 - 2026-12-03
 
 ### Patch Changes
